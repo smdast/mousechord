@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MouseChord は、マウスボタンやスクロールにキー、クリック、テキストなどを割り当てる Windows 用アプリです。">
+  <title>MouseChord — Windows 用マウス割り当て</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --surface: #141c29;
+      --line: #2c3a4c;
+      --text: #f2f6fc;
+      --muted: #b0bed0;
+      --accent: #b4ffd8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b111b;
+      color: var(--text);
+      font: 16px/1.75 system-ui, "Yu Gothic UI", sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    header, footer { border-block-end: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; }
+    .brand { font-weight: 780; letter-spacing: -.025em; }
+    .mark { color: var(--accent); margin-inline-end: 8px; }
+    .subtle { color: var(--muted); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 7vw, 85px);
+      padding-block: clamp(56px, 9vw, 114px);
+    }
+    .version { margin: 0 0 14px; color: var(--accent); font-size: .9rem; font-weight: 650; }
+    h1, h2, p { margin-block-start: 0; }
+    h1 { margin-block-end: 18px; font-size: clamp(2.75rem, 7vw, 5.3rem); line-height: 1.05; letter-spacing: -.065em; }
+    .intro { margin-block-end: 26px; color: var(--muted); font-size: 1.06rem; }
+    .download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 10px 21px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #10261d;
+      text-decoration: none;
+      font-weight: 740;
+    }
+    .download:hover { background: #d1ffe8; }
+    .requirement { margin: 13px 0 0; color: var(--muted); font-size: .88rem; }
+    .example {
+      margin: 0;
+      padding: clamp(17px, 4vw, 27px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(142deg, #1a2b37, var(--surface) 64%);
+    }
+    .example figcaption { margin-bottom: 13px; font-size: .9rem; color: var(--muted); }
+    .gesture { margin-bottom: 14px; font-weight: 720; }
+    .timeline { margin: 0; padding: 0; list-style: none; }
+    .timeline li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-block-start: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #101826;
+    }
+    .timeline li::before { content: ""; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--accent); }
+    .details { border-block-start: 1px solid var(--line); padding-block: 36px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 56px; }
+    h2 { margin-block-end: 12px; font-size: 1.25rem; }
+    .details ol, .details ul { margin: 0; padding-inline-start: 1.45em; color: var(--muted); }
+    .details li + li { margin-block-start: 5px; }
+    footer { border: 0; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    @media (max-width: 710px) {
+      .wrap { width: calc(100% - 36px); }
+      .hero, .details { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <span class="brand"><span class="mark" aria-hidden="true">◆</span>MouseChord</span>
+      <a class="subtle" href="https://github.com/smdast/mousechord">GitHub</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="version">バージョン 2.2 · Windows x64</p>
+        <h1 id="title">MouseChord</h1>
+        <p class="intro">サイドボタン、クリック、縦スクロールや左右チルトに、キー入力やマクロを割り当てる Windows 用アプリです。</p>
+        <a class="download" href="./MouseChord-win-x64-v2.2.zip" download>
+          <span aria-hidden="true">↓</span> Windows 版をダウンロード
+        </a>
+        <p class="requirement">ZIP 形式 · <a href="https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0">.NET 10 Desktop Runtime（x64）</a>が必要</p>
+      </div>
+      <figure class="example">
+        <figcaption>割り当ての例</figcaption>
+        <p class="gesture">サイドボタン X1 ＋ 右クリック</p>
+        <ol class="timeline">
+          <li>指定した座標をクリック</li>
+          <li>300 ms 待つ</li>
+          <li>カーソルを開始位置に戻す</li>
+        </ol>
+      </figure>
+    </section>
+    <section class="details" aria-label="開始方法と更新内容">
+      <div>
+        <h2>使い始める</h2>
+        <ol>
+          <li>ダウンロードした ZIP を展開します。</li>
+          <li><code>MouseChord.exe</code> を開きます。</li>
+          <li>割り当てを追加し、「保存して適用」を押します。</li>
+        </ol>
+      </div>
+      <div>
+        <h2>2.2 の更新内容</h2>
+        <ul>
+          <li>マクロの手順として、カーソルをマクロ開始時の位置へ戻せるようになりました。</li>
+          <li>「何もしない」を割り当てて、元のボタン操作やスクロールを無効にできます。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap bar">MouseChord <span>Windows 用マウス割り当て</span></div></footer>
+</body>
+</html>
+
